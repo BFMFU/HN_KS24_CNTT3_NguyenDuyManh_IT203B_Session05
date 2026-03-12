@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class ProductManager {
 	List<Product> products= new ArrayList<Product>();
@@ -37,6 +38,8 @@ public class ProductManager {
 		}
 	}
 	public void deleteProductByQuantity(){
-	 	products= products.stream().filter(product -> product.getQuantity()>0).toList();
+		products = products.stream()
+				           .filter(product -> product.getQuantity() > 0)
+				           .collect(Collectors.toList());
 	}
 }

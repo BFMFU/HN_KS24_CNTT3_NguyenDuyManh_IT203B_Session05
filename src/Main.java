@@ -19,21 +19,32 @@ public class Main {
 			choice = Integer.parseInt(sc.nextLine());
 			switch (choice) {
 				case 1:
-					System.out.println("Nhập vào số lượng sản phẩm muốn thêm: ");
-					int number = Integer.parseInt(sc.nextLine());
-					for (int i=0;i<number;i++){
-						Product p = new Product();
-						System.out.println("Nhập vào id sản phẩm mới: ");
-						p.setId(Integer.parseInt(sc.nextLine()));
-						System.out.println("Nhập vào tên sản phẩm mới: ");
-						p.setName(sc.nextLine());
-						System.out.println("Nhập vào giá sản phẩm mới: ");
-						p.setPrice(Double.parseDouble(sc.nextLine()));
-						System.out.println("Nhập vào số lượng sản phẩm mới: ");
-						p.setQuantity(Integer.parseInt(sc.nextLine()));
-						System.out.println("Nhập vào danh mục sản phẩm mới: ");
-						p.setCategory(sc.nextLine());
-						pm.addNewProduct(p);
+					try {
+						System.out.println("Nhập vào số lượng sản phẩm muốn thêm: ");
+						int number = Integer.parseInt(sc.nextLine());
+
+						for(int i = 0; i < number; i++){
+							Product p = new Product();
+
+							System.out.println("Nhập id: ");
+							p.setId(Integer.parseInt(sc.nextLine()));
+
+							System.out.println("Nhập tên: ");
+							p.setName(sc.nextLine());
+
+							System.out.println("Nhập giá: ");
+							p.setPrice(Double.parseDouble(sc.nextLine()));
+
+							System.out.println("Nhập số lượng: ");
+							p.setQuantity(Integer.parseInt(sc.nextLine()));
+
+							System.out.println("Nhập category: ");
+							p.setCategory(sc.nextLine());
+
+							pm.addNewProduct(p);
+						}
+					} catch (InvalidProductException e){
+						System.out.println("Lỗi: " + e.getMessage());
 					}
 					break;
 				case 2:
