@@ -63,6 +63,8 @@ public class Main {
 				case 5:
 					System.out.println("Thoát chương trình !!!");
 					break;
+				default:
+					System.out.println("Lựa chọn không hợp lệ. Vui lòng chọn lại!!!");
 			}
 		}while(choice!=5);
 	}
